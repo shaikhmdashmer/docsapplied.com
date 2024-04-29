@@ -1,0 +1,190 @@
+// @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('/fonts/Montserrat-Regular.ttf');
+    font-weight: 400;
+}
+@font-face {
+    font-family: 'Montserrat';
+    src: url('/fonts/Montserrat-SemiBold.ttf');
+    font-weight: 600;
+}
+@font-face {
+    font-family: 'Montserrat';
+    src: url('/fonts/Montserrat-Bold.ttf');
+    font-weight: 700;
+}
+@font-face {
+    font-family: 'Montserrat';
+    src: url('/fonts/Montserrat-ExtraBold.ttf');
+    font-weight: 800;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff;
+    color: #222;
+    font-family: $fontfamilyregular;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: $fontfamilyheading;
+}
+
+h1,
+h2 {
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 55px;
+}
+
+h2 {
+    font-size: 40px;
+}
+h3 {
+    font-size: 35px;
+}
+h4 {
+    font-size: 28px;
+}
+h5 {
+    font-size: 24px;
+}
+h6 {
+    font-size: 20px;
+}
+
+h2 small,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 400;
+}
+
+img {
+    max-width: 100%;
+}
+
+.section {
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+@media(min-width:992px) {
+    .section {
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+}
+.color-darkgray {
+    color: $darkgraycolor;
+}
+.color-primary {
+    color: $primarycolor;
+}
+.color-gray1 {
+    color: $graycolor1;
+}
+
+// heading 
+.heading {
+    display: block;
+    position: relative;
+    padding: 0 0 0 30px;
+    &:before {
+        content: '';
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 3px;
+        background: $primarycolor;
+    }
+    small {
+        display: block;
+        font-size: 50%;
+        margin-top: 15px;
+    }
+}
+// headingline
+.headingline {
+    display: block;
+}
+.headingline > * {
+    display: inline-block;
+    padding-bottom: 10px;
+    position: relative;
+}
+.headingline > *:after {
+    content: '';
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: $primarycolor;
+}
+.headingline > *:before {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 50px;
+    bottom: -2px;
+    left: 0;
+    height: 6px;
+    background: $primarycolor;
+}
+.fw-normal {
+    font-weight: normal;
+}
+.lightgraybgcolor {
+    background-color: $lightgraycolor4;
+}
+
+/* scroll up button */
+.back-top-btn {
+    display: none;
+}
+.back-top-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    text-decoration: none;
+    border-radius: 50%;
+    background: $primarycolor;
+    color: #fff;
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    z-index: 5;
+    font-size: 18px;
+    transition: all 400ms;
+    visibility: hidden;
+    opacity: 0;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+}
+.back-top-btn:hover {
+    background: $secondarycolor;
+    color: #fff;
+}
+.back-top-btn-fixed {
+    opacity: 1;
+    visibility: visible;
+}

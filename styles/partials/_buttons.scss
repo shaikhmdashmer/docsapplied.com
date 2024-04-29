@@ -1,0 +1,73 @@
+/* buttons */
+.btn:not(.btn-sm) {
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+.btn-bordered {
+    border: 1px solid $primarycolor;
+    color: $primarycolor;
+}
+
+.btn-transparent {
+    background: transparent;
+}
+
+.btn-transparent:hover {
+    background: $primarycolor;
+    color: #fff;
+    border-color: transparent;
+}
+
+.btn-bordered-white {
+    border: 1px solid #fff;
+    color: #fff;
+}
+
+.btn-bordered-white:hover,
+.btn-bordered:hover {
+    background: $secondarycolor;
+    color: #fff;
+    border-color: transparent;
+}
+
+.btn-rounded {
+    border-radius: 50px;
+}
+
+.btn-bordered:focus,
+.btn-primary:focus,
+.btn-transparent:focus {
+    box-shadow: none;
+}
+
+.btn-primary {
+    background: $primarycolor;
+    border-color: transparent;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    color: #fff;
+}
+
+.btn-primary:hover,
+.btn-secondary {
+    background: $secondarycolor;
+    border-color: transparent;
+}
+.btn-secondary {
+    text-shadow: 0 1px 0 rgba(0,0,0,0.15);
+}
+
+.btn-secondary:hover {
+    background: $primarycolor;
+    color: #fff;
+    border-color: transparent;
+}
+.btn:active,
+.btn:focus,
+.btn:focus-visible {
+    box-shadow: none !important;
+    border: none !important;
+}

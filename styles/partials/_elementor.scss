@@ -1,0 +1,148 @@
+:root {
+    --e-global-color-primary: #5A61FC;
+    --e-global-color-secondary: #30359D;
+    --e-global-color-text: #222222;
+    --e-global-color-accent: #999999;
+    --e-global-color-21545f0: #FFFFFF;
+    --e-global-typography-primary-font-family: "Montserrat";
+    --e-global-typography-primary-font-weight: 400;
+    --e-global-typography-primary-line-height: 1.4em;
+    --e-global-typography-secondary-font-family: "Montserrat";
+    --e-global-typography-secondary-font-weight: 600;
+    --e-global-typography-secondary-line-height: 1.4em;
+    --e-global-typography-text-font-family: "Montserrat";
+    --e-global-typography-text-font-weight: 400;
+    --e-global-typography-text-line-height: 1.4em;
+    --e-global-typography-accent-font-family: "Montserrat";
+    --e-global-typography-accent-font-weight: 500;
+    --e-global-typography-accent-line-height: 1.4em;
+    color: var(--e-global-color-text);
+    font-family: var(--e-global-typography-primary-font-family), Sans-serif;
+    font-weight: var(--e-global-typography-primary-font-weight);
+    line-height: var(--e-global-typography-primary-line-height);
+}
+
+.elementor-kit-9 h1 {
+    color: var(--e-global-color-text);
+    font-family: Montserrat, sans-serif;
+    line-height: 1.4em;
+}
+
+.elementor-kit-9 h2 {
+    color: var(--e-global-color-text);
+    font-family: Montserrat, sans-serif;
+    font-size: 40px;
+    line-height: 1.4em;
+}
+
+.elementor-kit-9 h3 {
+    color: var(--e-global-color-text);
+    font-family: Montserrat, sans-serif;
+    font-size: 35px;
+    line-height: 1.4em;
+}
+
+.elementor-kit-9 h4 {
+    color: var(--e-global-color-text);
+    font-family: Montserrat, sans-serif;
+    font-size: 28px;
+    line-height: 1.4em;
+}
+
+.elementor-kit-9 h5 {
+    color: var(--e-global-color-text);
+    font-family: var(--e-global-typography-primary-font-family), Sans-serif;
+    font-weight: var(--e-global-typography-primary-font-weight);
+    line-height: var(--e-global-typography-primary-line-height);
+}
+
+.elementor-kit-9 h6 {
+    color: var(--e-global-color-text);
+    font-family: var(--e-global-typography-primary-font-family), Sans-serif;
+    font-weight: var(--e-global-typography-primary-font-weight);
+    line-height: var(--e-global-typography-primary-line-height);
+}
+
+.elementor-kit-9 button,
+.elementor-kit-9 input[type="button"],
+.elementor-kit-9 input[type="submit"],
+.elementor-kit-9 .elementor-button {
+    color: var(--e-global-color-primary);
+    background-color: var(--e-global-color-21545f0);
+}
+
+.elementor-kit-9 button:hover,
+.elementor-kit-9 button:focus,
+.elementor-kit-9 input[type="button"]:hover,
+.elementor-kit-9 input[type="button"]:focus,
+.elementor-kit-9 input[type="submit"]:hover,
+.elementor-kit-9 input[type="submit"]:focus,
+.elementor-kit-9 .elementor-button:hover,
+.elementor-kit-9 .elementor-button:focus {
+    color: var(--e-global-color-secondary);
+    background-color: var(--e-global-color-21545f0);
+}
+
+.elementor-section.elementor-section-boxed>.elementor-container {
+    max-width: 1320px;
+}
+
+.e-container {
+    --container-max-width: 1140px;
+}
+
+.elementor-widget:not(:last-child) {
+    margin-bottom: 20px;
+}
+
+.elementor-element {
+    --widgets-spacing: 20px;
+}
+
+h1.entry-title {
+    display: var(--page-title-display);
+}
+
+@media (max-width: 1024px) {
+    .elementor-kit-9 {
+        line-height: var(--e-global-typography-primary-line-height);
+    }
+
+    .elementor-kit-9 h5 {
+        line-height: var(--e-global-typography-primary-line-height);
+    }
+
+    .elementor-kit-9 h6 {
+        line-height: var(--e-global-typography-primary-line-height);
+    }
+
+    .elementor-section.elementor-section-boxed>.elementor-container {
+        max-width: 1024px;
+    }
+
+    .e-container {
+        --container-max-width: 1024px;
+    }
+}
+
+@media (max-width: 767px) {
+    .elementor-kit-9 {
+        line-height: var(--e-global-typography-primary-line-height);
+    }
+
+    .elementor-kit-9 h5 {
+        line-height: var(--e-global-typography-primary-line-height);
+    }
+
+    .elementor-kit-9 h6 {
+        line-height: var(--e-global-typography-primary-line-height);
+    }
+
+    .elementor-section.elementor-section-boxed>.elementor-container {
+        max-width: 767px;
+    }
+
+    .e-container {
+        --container-max-width: 767px;
+    }
+}

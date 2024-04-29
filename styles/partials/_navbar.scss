@@ -1,0 +1,199 @@
+/* Navbar */
+#customnavbar {
+    background: transparent;
+    padding: 20px 0;
+}
+#customnavbar .navbar-brand img {
+    width: auto;
+    height: 25px;
+}
+#customnavbar .navbar-nav > li > a {
+    text-decoration: none;
+}
+#customnavbar .navbar-nav > li > a:not(.btn) {
+    color: #222;
+}
+#customnavbar .dropdown-menu {
+    border-radius: 0;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin: 0;
+    padding: 0;
+    li {
+        border-bottom: solid 1px $lightgraycolor3;
+        a {
+            color: $darkgraycolor;
+            white-space: normal;
+            position: relative;
+            padding: 10px 15px;
+            &:hover {
+                background: $secondarycolor;
+                color: #fff;
+            }
+        }
+    }
+    @media (min-width: 992px) {
+        width: 250px;
+        li {
+            a {
+                font-size: inherit;
+                padding-top: 15px;
+                padding-bottom: 15px;
+            }
+        }
+    }
+}
+@media (min-width: 992px) {
+    #customnavbar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 10;
+        padding: 0;
+        height: 70px;
+        .navbar-nav {
+            position: relative;
+            &:before {
+                content: '';
+                display: block;
+                width: auto;
+                height: 70px;
+                position: absolute;
+                top: 0;
+                right: -500%;
+                left: -50px;
+                background: $primarycolor;
+                border-radius: 0 0 0 60px;
+            }
+        }
+    }
+    // links
+    #customnavbar .navbar-nav {
+        align-items: center;
+        > li {
+            margin-right: 0;
+            margin-left: 0;
+            > a {
+                display: inline-flex;
+                align-items: center;
+                font-size: 16px;
+                position: relative;
+                padding-top: 0;
+                padding-right: 15px;
+                padding-bottom: 0;
+                padding-left: 15px;
+                height: 70px;
+                &:before {
+                    content: '';
+                    display: block;
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    height: 3px;
+                    width: 0;
+                    background: #fff;
+                    transition: all 400ms;
+                }
+            }
+            a.btn-bordered {
+                background: $secondarycolor;
+            }
+            > a:not(.btn) {
+                color: #fff;
+                font-weight: 600;
+                &:hover {
+                    color: #fff;
+                }
+            }
+        }
+    }
+    #customnavbar .navbar-nav > li:hover > a:not(.btn):before {
+        width: 100%;
+        left: 0;
+    }
+    // fixed navbar
+    #customnavbar.navbar-expand-lg-fixed {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        background: #fff;
+        box-shadow: 0 5px 50px rgb(0 0 0 / 10%);
+        height: auto;
+        padding-top: 3px;
+        padding-bottom: 3px;
+        height: 50px;
+        .navbar-nav {
+            > li > a {
+                height: 50px;
+            }
+            &:before {
+                height: 50px;
+            }
+        }
+        .navbar-brand img {
+            height: 20px;
+        }
+    }
+}
+#customnavbar .navbar-toggler {
+    border-radius: 0;
+    &:focus {
+        outline: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+}
+@media (max-width: 1280px) {
+    #customnavbar .navbar-nav {
+        > li {
+            > a {
+                padding-right: 10px;
+                padding-left: 10px;
+                font-size: 15px;
+            }
+        }
+    }
+}
+@media (max-width: 1199px) {
+    #customnavbar .navbar-nav {
+        > li {
+            > a {
+                padding-right: 8px;
+                padding-left: 8px;
+                font-size: 14px;
+            }
+        }
+        &:before {
+            left: -30px;
+        }
+    }
+}
+@media (max-width: 991px) {
+    #customnavbar {        
+        .navbar-nav {
+            padding: 15px 0;
+            > li {
+                border-bottom: solid 1px $lightgraycolor3;
+                > a {
+                    margin-top: 10px;
+                    margin-bottom: 10px;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    #customnavbar {
+        .navbar-brand {
+            margin-right: 0;
+            padding-right: 0;
+            width: 80%;
+            img {
+                width: 95%;
+                height: auto;
+            }
+        }
+    }
+}
