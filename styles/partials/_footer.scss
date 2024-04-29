@@ -1,69 +1,163 @@
 // footer styles
 .footerall-section {
-    .footer-section {
-        background: $darkgraycolor;
-        color: #fff;
-        .footerlinks {
-            margin: 0 0 15px 18px;
-            padding: 0;
-            li {
-                margin-bottom: 15px;
-                a {
-                    color: #fff;
-                    text-decoration: none;
-                    &:hover {
-                        color: $lightgraycolor1;
-                    }
-                }
-            }
-        }
-        .footer-socialmedialinks {
-            display: flex;
-            margin: 0 0 15px 0;
-            padding: 0;
-            list-style-type: none;
-            li {
-                margin-right: 20px;
-                a {
-                    color: #fff;
-                    font-size: 30px;
-                    &:hover {
-                        color: $primarycolor;
-                        text-decoration: none;
-                    }
-                }
-                &:last-child {
-                    margin-right: 0;
-                }
-            }
-        }
-    }
-    .copyright {
-        display: block;
-        padding: 15px 0;
-        background: #fff;
-        p {
-            margin: 0;
-        }
+  .footer-section {
+    background: $darkgraycolor;
+    color: #fff;
+    .footerlinks {
+      margin: 0 0 15px 18px;
+      padding: 0;
+      li {
+        margin-bottom: 15px;
         a {
-            color: $darkgraycolor;
+          color: #fff;
+          text-decoration: none;
+          &:hover {
+            color: $lightgraycolor1;
+          }
+        }
+      }
+    }
+    .footer-socialmedialinks {
+      display: flex;
+      margin: 0 0 15px 0;
+      padding: 0;
+      list-style-type: none;
+      li {
+        margin-right: 20px;
+        a {
+          color: #fff;
+          font-size: 30px;
+          &:hover {
+            color: $primarycolor;
             text-decoration: none;
-            font-weight: 600;
-            &:hover {
-                text-decoration: underline;
-            }
+          }
         }
-    }
-    @media (max-width: 991px) {
-        .offset-lg-1.col-lg-4 {
-            margin-top: 40px;
-            margin-bottom: 40px;
+        &:last-child {
+          margin-right: 0;
         }
+      }
     }
-    .contacus-section .form-field {
-        margin-bottom: 7px;
-        input {
-            border: none;
-        }
+  }
+  .copyright {
+    display: block;
+    padding: 15px 0 70px 0;
+    background: #fff;
+    p {
+      margin: 0;
     }
+    a {
+      color: $darkgraycolor;
+      text-decoration: none;
+      font-weight: 600;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  @media (max-width: 991px) {
+    .offset-lg-1.col-lg-4 {
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+  }
+  .contacus-section .form-field {
+    margin-bottom: 7px;
+    input {
+      border: none;
+    }
+  }
+}
+/* ----responsivefooter-menu ----- */
+.responsivefooter-menu {
+  display: none;
+}
+.rotate-icon {
+  transform: rotate(90deg);
+}
+@media only screen and (max-width: 768px) {
+  .responsivefooter-menu {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: 10;
+    background: #fff;
+    color: #000;
+  }
+
+  .responsivefooter-menu > ul {
+    display: flex;
+    justify-content: space-evenly;
+    list-style-type: none;
+    margin: 0;
+    padding: 0 10px;
+  }
+
+  .responsivefooter-menu > ul > li {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .responsivefooter-menu > ul > li > a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-width: 50px;
+    padding: 10px 0;
+    color: #000;
+    text-decoration: none;
+  }
+
+  .responsivefooter-menu > ul > li > a i {
+    font-size: 16px;
+  }
+
+  .responsivefooter-menu > ul > li > a i.fa-dollar-sign {
+    color: #000;
+  }
+
+  .responsivefooter-menu > ul > li > a span {
+    font-size: 11px;
+    margin-top: 6px;
+  }
+}
+/* --------whatsapp fixed--------- */
+.what-set {
+  display: none;
+}
+.whatsapp-icon {
+  position: fixed;
+  bottom: 80px;
+  left: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #00a35a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+.whatsapp-img {
+  color: #fff;
+  font-size: 30px;
+}
+@media (max-width: 767px) {
+  .what-set {
+    display: flex;
+  }
+}
+.footer-mail-h {
+  margin-right: 5px;
+  font-weight: 600;
+}
+.footer-mail-sub {
+  //   margin-right: 5px;
 }
