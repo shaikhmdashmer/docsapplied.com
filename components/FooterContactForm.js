@@ -2,12 +2,22 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Script from "next/script";
+import { useRouter } from "next/router";
 
 export default function FooterContactForm() {
+  const QuryUrl = useRouter();
+  const router = useRouter();
+  const UTM = router.query.utm_source;
+  const liveUrl = QuryUrl.query.pageslug;
+
+  const liveUrlinital = QuryUrl.pathname;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phoneField, setPhoneField] = useState("");
-  const [comments, setMessage] = useState("");
+  const [message, setMessage] = useState("");
+
+  const [getLoader, setLoader] = useState(false);
+  const [userMsg, setuserMsg] = useState("");
   const [userLive, setLiveLocation] = useState();
 
   //Form validation
@@ -43,109 +53,40 @@ export default function FooterContactForm() {
   }, []);
 
   //Form function
-  const handleSubmit = async (e) => {
+  const handleSubmit3 = async (e) => {
     e.preventDefault();
-    console.log("Sending");
-    let data = {
-      name,
-      email,
-      phoneField,
-      comments,
-    };
+    setLoader(true);
 
-    //    office caller
-    await fetch("https://admin.officecaller.com/api/leads/website_lead/", {
+    console.log("Sending");
+    await fetch("https://phonebook.redbytes.in/api/create_email_inquiry/", {
       method: "POST",
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        title: "Lead from Docsapplied website",
-        first_name: name,
-        email: email,
-        phone: phoneField,
-        city: "Not Available, Not Available",
-        state: "",
-        country: "Not Available",
-        address_line: "",
-        latitude: "",
-        longitude: "",
-        contact_lead: "Lead from Docsapplied website",
-        app_category: "No Category",
-        category_text: "Lead from Docsapplied website",
-        app_platform: "Lead from Docsapplied website",
-        cross_platfrom_status: "NA",
-        which_cross_platform: "NA",
-        grand_cost: "",
-        // "enq_date": enq_date,
-        favourite: "",
-        enq_through: "FM site contact page",
-        enq_from: "FM site contact page",
-        enquiryfrom: "Lead from Docsapplied website",
-        country_code: "Not Available",
-        choosen_approach: "NA",
-        choosen_devices: "NA",
-        choosen_screen_count: 0,
-        choosen_login_methods: ["Lead from Docsapplied website"],
-        // "choosen_features": ['Lead from Docsapplied website'],
-        //"choosen_features": userLive ? [userLive.country_name , userLive.region_name , userLive.city , userLive.country_code , userLive.time_zone.current_time , userLive.currency.name , userLive.isp , userLive.latitude , userLive.longitude ] : [],
-        choosen_features: userLive
-          ? [
-              userLive?.country_name,
-              userLive?.region_name,
-              userLive?.city,
-              userLive?.country_code,
-              userLive?.time_zone?.current_time,
-              userLive?.currency.name,
-              userLive?.isp,
-              userLive?.latitude,
-              userLive?.longitude,
-            ]
-          : [],
-        choosen_language: "NA",
-        choosen_admin: "NA ",
-        admin_efforts: 0,
-        choosen_webapp: "NA",
-        secondary_app: "NA",
-        screen_efforts: 0,
-        webservices: 0,
-        webapp_efforts: 0,
-        ios_efforts: 0,
-        android_efforts: 0,
-        crossplatform_efforts: 0,
-        secondary_app_efforts: 0,
-        features_efforts: 0,
-        database_efforts: 0,
-        grand_total_efforts: 0,
-        approx_cost: "NA",
-        timeline_month: "NA",
-        user_comment: comments,
-        // "mail_date": enq_date,
+        user_name: name,
+        user_mail: email,
+        user_location: userLive ? userLive.city : "Na",
+        page_location: liveUrl ? liveUrl : liveUrlinital,
+        country_code: userLive ? userLive.location.calling_code : "Na",
+        user_mobile: phoneField,
+        user_message: message,
+
+        inquiry_through: UTM ? UTM : "No UTM",
+        website_source: "docsapplied",
         apikey: "7dac0fcac909b349",
       }),
     }).then((res) => {
       console.log("Response received");
       if (res.status === 200) {
         console.log("Response succeeded!");
+        setuserMsg("");
+        setLoader(false);
+        router.push("/thank-you"); // Replace "/next-page-url" with your actual next page URL
       } else {
         console.log("Something went wrong...please check");
-      }
-    });
-
-    await fetch("/api/contactmailerform", {
-      method: "POST",
-      headers: {
-        Accept: "application/json, text/plain, */*",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    }).then((res) => {
-      console.log("Response received");
-      if (res.status === 200) {
-        console.log("Response succeeded!");
-      } else {
-        console.log("Something went wrong...please check");
+        setLoader(false);
       }
     });
   };
@@ -160,7 +101,7 @@ export default function FooterContactForm() {
         <div className="contactform">
           <form
             onSubmit={(e) => {
-              handleSubmit(e);
+              handleSubmit3(e);
             }}
             className="needs-validation"
             autoComplete="off"
