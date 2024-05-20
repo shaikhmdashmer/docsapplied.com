@@ -168,7 +168,7 @@ export default function Footer(props) {
             </a>
           </li>
           <li>
-            <a href="/contact-us/">
+            <a href="https://www.docsapplied.com/contact-us/">
               <i className="fa fa-envelope"></i>
               <span>Email</span>
             </a>
@@ -180,7 +180,7 @@ export default function Footer(props) {
             </a>
           </li>
           <li>
-            <a href="/products/">
+            <a href="https://www.docsapplied.com/products/">
               <i className="fas fa-shopping-bag"></i>
               <span>Products</span>
             </a>

@@ -70,6 +70,7 @@ export default function ContactPageFormSection() {
         user_location: userLive ? userLive.city : "Na",
         page_location: liveUrl ? liveUrl : liveUrlinital,
         country_code: userLive ? userLive.location.calling_code : "Na",
+        country_name : userLive.country_name,
         user_mobile: phoneField,
         user_message: message,
 
