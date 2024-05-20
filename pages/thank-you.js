@@ -13,7 +13,7 @@ const thankyou = () => {
             your inquiry.
           </p>
           <div className="d-inline-flex align-items-center mt-4">
-            <Link href="/contact-us/">
+            <Link href="/">
               <a className="btn thank-back">
                 <i className="fa fa-arrow-left mr-1" />
                 <span className="ml-1 mt-2-thank">Back</span>

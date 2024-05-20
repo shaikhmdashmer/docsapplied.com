@@ -227,3 +227,13 @@ img {
 .mt-2-thank {
   margin-left: 5px;
 }
+
+.react-tel-input .form-control{
+  width: 100% !important;
+  border-radius: inherit !important;
+  height: 50px !important;
+}
+.react-tel-input .country-list .country {
+  padding: 7px 9px;
+  color: #000;
+}

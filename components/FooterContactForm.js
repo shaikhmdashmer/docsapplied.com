@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Script from "next/script";
 import { useRouter } from "next/router";
+import PhoneInput from 'react-phone-input-2'
 
 export default function FooterContactForm() {
   const QuryUrl = useRouter();
@@ -19,6 +20,7 @@ export default function FooterContactForm() {
   const [getLoader, setLoader] = useState(false);
   const [userMsg, setuserMsg] = useState("");
   const [userLive, setLiveLocation] = useState();
+  const [subject , setSubject] = useState();
 
   //Form validation
   useEffect(() => {
@@ -69,11 +71,11 @@ export default function FooterContactForm() {
         user_mail: email,
         user_location: userLive ? userLive.city : "Na",
         page_location: liveUrl ? liveUrl : liveUrlinital,
-        country_code: userLive ? userLive.location.calling_code : "Na",
+        //country_code: userLive ? userLive.location.calling_code : "Na",
         country_name : userLive.country_name ,
         user_mobile: phoneField,
         user_message: message,
-
+        user_subject:  subject,
         inquiry_through: UTM ? UTM : "No UTM",
         website_source: "Docsapplied",
         apikey: "7dac0fcac909b349",
@@ -147,8 +149,27 @@ export default function FooterContactForm() {
               </div>
               <div className="col-lg-12">
                 <div className="form-field has-validation">
-                  <i className="fa fa-phone"></i>
+                  <i className="fa fa-comment"></i>
                   <input
+                    type="text"
+                    id="text"
+                    name="subject"
+                    aria-describedby="inputGroupPrepend"
+                    onChange={(e) => {
+                      setSubject(e.target.value);
+                    }}
+                    placeholder="Your Subject"
+                    required
+                  />
+                  <div className="invalid-feedback">
+                    Please enter valid subject
+                  </div>
+                </div>
+              </div>
+              <div className="col-lg-12">
+                <div className="form-field has-validation">
+                  <i className="fa fa-phone"></i>
+                  {/* <input
                     type="text"
                     id="phonefield"
                     name="phonefield"
@@ -158,7 +179,19 @@ export default function FooterContactForm() {
                     }}
                     placeholder="Phone Number"
                     required
-                  />
+                  /> */}
+                   <PhoneInput
+                     country={userLive ? userLive.country_code.toLowerCase() : ''}
+                    //  country={userLive ? userLive.location.country_code : 'IN'}
+                      enableSearch={true}
+                      type="text"
+                      id="phonefield"
+                      name="phonefield"
+                      aria-describedby="inputGroupPrepend"
+                      onChange={(e) => setPhoneField(e)}
+                      placeholder="Phone Number"
+                      required
+                    />
                   <div className="invalid-feedback">Please enter phone no.</div>
                 </div>
               </div>
