@@ -23,6 +23,70 @@ export default function FooterContactForm() {
   const [subject, setSubject] = useState();
   const [nameError, setNameError] = useState("");
   const nameRegex = /^[a-zA-Z\s]*$/; // Allows only letters and whitespace
+  const [dropDownForm, setDropDown] = useState();
+  const [dropDownList, setDropDownList] = useState("");
+
+  // console.log("dropDownForm" ,dropDownForm);
+
+  const [selectedOption, setSelectedOption] = useState("");
+
+  const [otherInputVisible, setOtherInputVisible] = useState(false);
+  const [otherInputValue, setOtherInputValue] = useState("");
+
+  const handleSelectChange = (e) => {
+    const value = e.target.value;
+    setSelectedOption(value);
+    if (value === "Other") {
+      setOtherInputVisible(true);
+    } else {
+      setOtherInputVisible(false);
+      setOtherInputValue(e.target.value);
+    }
+  };
+
+  const handleOtherInputChange = (e) => {
+    setOtherInputValue(e.target.value);
+  };
+
+  // dropdown
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const response = await fetch("https://wp.redbytes.in/graphql", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            query: `
+            query NewQuery {
+              contactformdropdowns(first: 50) {
+                nodes {
+                  title
+                  contacformdropdownredio {
+                    contacformdropdownredio
+                  }
+                }
+              }
+            }
+            `,
+          }),
+        });
+
+        const responseData = await response.json();
+        const fiterDRArray =
+          responseData?.data?.contactformdropdowns?.nodes?.filter(
+            (data) => data.title == "docsapplied.com"
+          );
+        console.log("fiterDRArray", fiterDRArray);
+        setDropDown(fiterDRArray[0].contacformdropdownredio);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    }
+
+    fetchData();
+  }, []);
 
   //Form validation
   useEffect(() => {
@@ -164,7 +228,7 @@ export default function FooterContactForm() {
                   </div>
                 </div>
               </div>
-              <div className="col-lg-12">
+              {/* <div className="col-lg-12">
                 <div className="form-field has-validation">
                   <i className="fa fa-comment"></i>
                   <input
@@ -181,6 +245,38 @@ export default function FooterContactForm() {
                   <div className="invalid-feedback">
                     Please enter valid subject
                   </div>
+                </div>
+              </div> */}
+              <div className="col-lg-12 mb-2">
+                <div className="form-group my-2 has-validation">
+                  <select
+                    className="form-control form_bgnd"
+                    onChange={handleSelectChange}
+                  >
+                    <option selected disabled>
+                      Subject
+                    </option>
+                    {dropDownForm?.contacformdropdownredio.map(
+                      (item, index) => (
+                        <option key={index} value={item}>
+                          {item}
+                        </option>
+                      )
+                    )}
+                  </select>
+
+                  {otherInputVisible && (
+                    <input
+                      type="text"
+                      className="form-control other-sbj form-group my-2 has-validation"
+                      placeholder="Enter other subject"
+                      value={otherInputValue}
+                      onChange={handleOtherInputChange}
+                    />
+                  )}
+                </div>
+                <div className="invalid-feedback">
+                  Please enter valid subject
                 </div>
               </div>
               <div className="col-lg-12">
