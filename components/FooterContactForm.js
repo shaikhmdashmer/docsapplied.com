@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Script from "next/script";
 import { useRouter } from "next/router";
-import PhoneInput from 'react-phone-input-2'
+import PhoneInput from "react-phone-input-2";
 
 export default function FooterContactForm() {
   const QuryUrl = useRouter();
@@ -20,7 +20,9 @@ export default function FooterContactForm() {
   const [getLoader, setLoader] = useState(false);
   const [userMsg, setuserMsg] = useState("");
   const [userLive, setLiveLocation] = useState();
-  const [subject , setSubject] = useState();
+  const [subject, setSubject] = useState();
+  const [nameError, setNameError] = useState("");
+  const nameRegex = /^[a-zA-Z\s]*$/; // Allows only letters and whitespace
 
   //Form validation
   useEffect(() => {
@@ -36,6 +38,7 @@ export default function FooterContactForm() {
           } else {
             // console.log("Thanks for submission");
             document.querySelector(".formconfirm-msg").style.display = "block";
+            document.querySelector(".formconfirm-msg").innerHTML = ""; // Clear the content
           }
           form.classList.add("was-validated");
         },
@@ -57,6 +60,13 @@ export default function FooterContactForm() {
   //Form function
   const handleSubmit3 = async (e) => {
     e.preventDefault();
+    if (!name.match(nameRegex)) {
+      setNameError("Please enter a valid name");
+      return;
+    } else {
+      setNameError("");
+    }
+
     setLoader(true);
 
     console.log("Sending");
@@ -72,10 +82,10 @@ export default function FooterContactForm() {
         user_location: userLive ? userLive.city : "Na",
         page_location: liveUrl ? liveUrl : liveUrlinital,
         //country_code: userLive ? userLive.location.calling_code : "Na",
-        country_name : userLive.country_name ,
+        country_name: userLive.country_name,
         user_mobile: phoneField,
         user_message: message,
-        user_subject:  subject,
+        user_subject: subject,
         inquiry_through: UTM ? UTM : "No UTM",
         website_source: "Docsapplied",
         apikey: "7dac0fcac909b349",
@@ -84,8 +94,10 @@ export default function FooterContactForm() {
       console.log("Response received");
       if (res.status === 200) {
         console.log("Response succeeded!");
-        setuserMsg("");
-        setLoader(false);
+        setuserMsg(
+          "We appreciate you taking the time. Our team will promptly reply to your inquiry."
+        );
+        // setLoader(false);
         router.push("/thank-you"); // Replace "/next-page-url" with your actual next page URL
       } else {
         console.log("Something went wrong...please check");
@@ -128,6 +140,11 @@ export default function FooterContactForm() {
                   <div className="invalid-feedback">Please type your Name</div>
                 </div>
               </div>
+              {nameError && (
+                <p style={{ color: "red", fontSize: 12, textAlign: "left" }}>
+                  {nameError}
+                </p>
+              )}
               <div className="col-lg-12">
                 <div className="form-field has-validation">
                   <i className="fa fa-at"></i>
@@ -180,18 +197,20 @@ export default function FooterContactForm() {
                     placeholder="Phone Number"
                     required
                   /> */}
-                   <PhoneInput
-                     country={userLive ? userLive.country_code.toLowerCase() : ''}
+                  <PhoneInput
+                    country={
+                      userLive ? userLive.country_code.toLowerCase() : ""
+                    }
                     //  country={userLive ? userLive.location.country_code : 'IN'}
-                      enableSearch={true}
-                      type="text"
-                      id="phonefield"
-                      name="phonefield"
-                      aria-describedby="inputGroupPrepend"
-                      onChange={(e) => setPhoneField(e)}
-                      placeholder="Phone Number"
-                      required
-                    />
+                    enableSearch={true}
+                    type="text"
+                    id="phonefield"
+                    name="phonefield"
+                    aria-describedby="inputGroupPrepend"
+                    onChange={(e) => setPhoneField(e)}
+                    placeholder="Phone Number"
+                    required
+                  />
                   <div className="invalid-feedback">Please enter phone no.</div>
                 </div>
               </div>
@@ -229,10 +248,15 @@ export default function FooterContactForm() {
                 </div>
                 <button
                   type="submit"
+                  disabled={getLoader}
                   className="btn btn-primary btn-rounded btn-lg"
                 >
                   Submit <i className="fa fa-arrow-right"></i>
                 </button>
+                <br />
+                {getLoader && <div className="loader"></div>}
+                <strong className="text-center">{userMsg}</strong>
+                <br />
               </div>
             </div>
           </form>
