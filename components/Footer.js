@@ -29,7 +29,7 @@ export default function Footer(props) {
                   position: `relative`,
                 }}
               >
-                <Image src="/images/footer-logo.svg" width={275} height={25} />
+                <Image src="/images/logo.png" width={275} height={70} />
               </div>
               <p className="my-4">
                 Ever documents ensures the easy and efficient management of
@@ -208,6 +208,7 @@ export default function Footer(props) {
               <a
                 role="button"
                 target="_blank"
+                rel="noreferrer"
                 href="https://api.whatsapp.com/send?phone=918113869000&amp;text=Hi, Docs Applied Team"
                 title="WhatsApp"
                 className="wa-chat-box-content-send-btn"

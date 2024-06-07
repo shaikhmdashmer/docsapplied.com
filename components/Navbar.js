@@ -11,7 +11,7 @@ export default function Navbar(props) {
                 <div className="container">
                     <Link href="/">
                         <a className="navbar-brand">
-                            <img src='/images/logo.svg' alt='Ever Document' />
+                            <img src='/images/logo.png' alt='Ever Document' />
                         </a>
                     </Link>
                     <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">

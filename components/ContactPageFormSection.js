@@ -150,7 +150,7 @@ export default function ContactPageFormSection() {
         country_name: userLive.country_name,
         user_mobile: phoneField,
         user_message: message,
-        // user_subject:  getSubject,
+        user_subject:  `${selectedOption,otherInputValue}`,
         inquiry_through: UTM ? UTM : "No UTM",
         website_source: "docsapplied",
         apikey: "7dac0fcac909b349",
