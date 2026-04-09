@@ -32,7 +32,7 @@ export default function Footer(props) {
                 <Image src="/images/logo.png" width={275} height={70} />
               </div>
               <p className="my-4">
-                Ever documents ensures the easy and efficient management of
+                docs applied ensures the easy and efficient management of
                 large volumes of information and data within an organization by
                 helping them to keep the data organized and accessible. This is
                 of great help to the organization, in terms of quick reference
@@ -136,7 +136,7 @@ export default function Footer(props) {
         <div className="container">
           <div className="text-center">
             <p className="mb-0">
-              Copyright &copy; {thisyear} Ever Documents, All rights reserved
+              Copyright &copy; {thisyear} docs applied, All rights reserved
               {/* - <Link href='privacy-policy'><a>Privacy Policy</a></Link> */}
               <br />
               Digital Marketing by{" "}
@@ -154,18 +154,7 @@ export default function Footer(props) {
       <a href="#" className="back-top-btn">
         <i className="fa fa-arrow-up"></i>
       </a>
-      {/* whatsapp footer */}
-
-      {/* <div className="what-set">
-        <a
-          className="whatsapp-icon"
-          href="https://api.whatsapp.com/send?phone=8113863000&text= Hi Docs Applied Team,"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <i className="fab fa-whatsapp whatsapp-img"></i>
-        </a>
-      </div> */}
+     
       <div id="whatsapp-chat-widget" className="whatsapp-chat-widget">
         <div id="wa-widget-send-button" onClick={toggleChatBox}>
           <i className="fab fa-whatsapp wa-messenger-svg-whatsapp wh-svg-icon"></i>
@@ -179,9 +168,7 @@ export default function Footer(props) {
               />
               <div className="wa-chat-box-brand-text">
                 <div className="wa-chat-box-brand-name">Docs Applied</div>
-                <div className="wa-chat-box-brand-subtitle">
-                  appify your Business
-                </div>
+             
               </div>
               <div className="wa-chat-bubble-close-btn" onClick={toggleChatBox}>
                 <i
@@ -209,7 +196,7 @@ export default function Footer(props) {
                 role="button"
                 target="_blank"
                 rel="noreferrer"
-                href="https://api.whatsapp.com/send?phone=918113869000&amp;text=Hi, Docs Applied Team"
+                href="https://api.whatsapp.com/send?phone=918113863000&amp;text=Hi, Docs Applied Team"
                 title="WhatsApp"
                 className="wa-chat-box-content-send-btn"
               >

@@ -3,6 +3,7 @@ import React from 'react';
 import { useRouter } from "next/router";
 
 export default function Navbar(props) {
+    console.log("props" , props)
     const navbardata = props.topmenudata;
     const router = useRouter();
     return (

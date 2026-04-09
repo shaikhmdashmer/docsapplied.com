@@ -112,15 +112,33 @@ export default function ContactPageFormSection() {
     });
   });
 
+
+
+
+   
   useEffect(() => {
-    fetch("https://api.testreveal.com:3013/api/get-client-location")
-      .then((response) => response.json())
-      .then((data) => {
-        console.log("UserLocation", data);
-        setLiveLocation(data);
-      })
-      .catch((error) => console.log(error));
-  }, []);
+    const fetchLocation = async () => {
+      try {
+        // Fetch IP address
+        const ipResponse = await fetch('https://api.ipify.org?format=json');
+        const ipData = await ipResponse.json();
+
+        // Fetch location data using the IP address
+        const response = await fetch(`https://api.ipstack.com/${ipData.ip}?access_key=82ef51789ae7b253f10d71b6885bade5`);
+        const userIP = await response.json();
+
+        // Update state with location data
+        setLiveLocation(userIP);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchLocation();
+  }, [])
+
+
+
 
   //Form function
   const handleSubmit3 = async (e) => {
@@ -133,7 +151,7 @@ export default function ContactPageFormSection() {
     }
 
     setLoader(true);
-
+    setuserMsg("Loading......")
     console.log("Sending");
     await fetch("https://phonebook.redbytes.in/api/create_email_inquiry/", {
       method: "POST",
@@ -151,25 +169,51 @@ export default function ContactPageFormSection() {
         user_mobile: phoneField,
         user_message: message,
         user_subject:  `${selectedOption,otherInputValue}`,
-        inquiry_through: UTM ? UTM : "No UTM",
-        website_source: "docsapplied",
+        inquiry_through: UTM ? UTM : "contact_form_btn",
+        website_source: "docsapplied.com",
         apikey: "7dac0fcac909b349",
       }),
     }).then((res) => {
       console.log("Response received");
       if (res.status === 200) {
-        console.log("Response succeeded!");
-        setuserMsg(
-          "We appreciate you taking the time. Our team will promptly reply to your inquiry."
-        );
-        // setLoader(false);
-        router.push("/thank-you"); // Replace "/next-page-url" with your actual next page URL
+        mailFunction()
+        
       } else {
         console.log("Something went wrong...please check");
         setLoader(false);
       }
     });
   };
+
+
+
+  const mailFunction = async () => {
+    const requestData = {
+      name: name,
+      email: email,
+      pageURL: "docsapplied.com",
+    };
+
+    try {
+      const response = await fetch('https://costcalculator.redbytes.in:3012/send-feedback-mail', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestData),
+      });
+
+      const result = await response.json();
+      setuserMsg("Check You Email");
+      router.push("/thank-you"); 
+      // console.log('Success:', result);
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  };
+
+
+
 
   return (
     <>
@@ -297,20 +341,7 @@ export default function ContactPageFormSection() {
                     Please enter message field
                   </div>
                 </div>
-                <div className="formconfirm-msg" style={{ display: `none` }}>
-                  <div
-                    style={{
-                      display: `inline-block`,
-                      border: `solid 1px #ccc`,
-                      padding: `10px`,
-                      margin: `10px 0`,
-                      fontWeight: `bold`,
-                      boxShadow: `0 5px 20px rgba(0,0,0,0.1)`,
-                    }}
-                  >
-                    Thanks for submission. We will get in touch with you soon.
-                  </div>
-                </div>
+                
                 <button
                   type="submit"
                   disabled={getLoader}
@@ -320,7 +351,7 @@ export default function ContactPageFormSection() {
                 </button>
                 <br />
                 {getLoader && <div className="loader"></div>}
-                <strong className="text-center">{userMsg}</strong>
+                <strong className="text-center user-msg">{userMsg}</strong>
                 <br />
               </div>
             </div>
